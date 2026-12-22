@@ -266,9 +266,44 @@ void MenuManager::begin()
     // // Register the menu callbacks:
     registerMenuCallbacks();
 
+    // The rebuild replaces every list, so nothing may keep pointing into the
+    // old ones. When the user is inside a category (an app opened from it is
+    // closing), remember the category and the highlighted item and reopen
+    // them from the new lists, so Back still leads to the root.
+    if (!restorePending && !navigationStack.empty() &&
+        crossSlideState == CROSS_SLIDE_NONE && currentItemList &&
+        currentIndex >= 0 && currentIndex < (int)currentItemList->size()) {
+        const MenuItem& shown = (*currentItemList)[currentIndex];
+        restoreCategory = currentCategory();
+        restoreBlobId   = shown.blobId;
+        restoreApp      = shown.blobPath.empty() ? shown.appIndex : APP_COUNT;
+        restorePending  = true;
+    }
+
+    // A reorder in progress belongs to the old lists: end it without
+    // putting its snapshot back.
+    if (moveMode) {
+        moveMode = false;
+        highlightShape = savedHighlightShape;
+    }
+    moveSnapshot.clear();
+
+    // A scroll or highlight animation still running would write its old
+    // target over the positions set below.
+    auto scrollTween = tweensInt.find(&scrollOffset);
+    if (scrollTween != tweensInt.end()) {
+        delete scrollTween->second;
+        tweensInt.erase(scrollTween);
+    }
+    finalizeHighlightAnimation(&highlightElement);
+
     // // Clear any existing root items if you want a fresh build
     rootMenuItems.clear();
     navigationStack.clear();
+    currentItemList = &rootMenuItems;
+    oldItemList = nullptr;
+    newItemList = nullptr;
+    crossSlideState = CROSS_SLIDE_NONE;
     currentIndex = 0;
     scrollOffset = 0;
     highlightElement.setY(0);

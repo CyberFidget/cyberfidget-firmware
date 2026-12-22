@@ -24,6 +24,8 @@ with the version and date automatically.
 
 ### Fixed
 
+- Back no longer gets stuck inside a menu list after an app is installed while you are in that list or in an app opened from it.
+
 ### Removed
 
 ## [1.7.2] - 2026-11-22
