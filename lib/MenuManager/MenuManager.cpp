@@ -280,6 +280,23 @@ void MenuManager::begin()
         restorePending  = true;
     }
 
+    // A reorder in progress belongs to the old lists: end it without
+    // putting its snapshot back.
+    if (moveMode) {
+        moveMode = false;
+        highlightShape = savedHighlightShape;
+    }
+    moveSnapshot.clear();
+
+    // A scroll or highlight animation still running would write its old
+    // target over the positions set below.
+    auto scrollTween = tweensInt.find(&scrollOffset);
+    if (scrollTween != tweensInt.end()) {
+        delete scrollTween->second;
+        tweensInt.erase(scrollTween);
+    }
+    finalizeHighlightAnimation(&highlightElement);
+
     // // Clear any existing root items if you want a fresh build
     rootMenuItems.clear();
     navigationStack.clear();
