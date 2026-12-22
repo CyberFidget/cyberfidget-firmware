@@ -24,6 +24,16 @@ with the version and date automatically.
 
 ### Fixed
 
+### Removed
+
+## [1.7.3] - 2026-12-22
+
+### Added
+
+### Changed
+
+### Fixed
+
 - Back no longer gets stuck inside a menu list after an app is installed while you are in that list or in an app opened from it.
 
 ### Removed
@@ -294,7 +304,8 @@ with the version and date automatically.
 
 - Dead header generation left over in the app module build.
 
-[Unreleased]: https://github.com/CyberFidget/cyberfidget-firmware/compare/v1.7.2...HEAD
+[Unreleased]: https://github.com/CyberFidget/cyberfidget-firmware/compare/v1.7.3...HEAD
+[1.7.3]: https://github.com/CyberFidget/cyberfidget-firmware/compare/v1.7.2...v1.7.3
 [1.7.2]: https://github.com/CyberFidget/cyberfidget-firmware/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/CyberFidget/cyberfidget-firmware/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/CyberFidget/cyberfidget-firmware/compare/v1.6.0...v1.7.0
